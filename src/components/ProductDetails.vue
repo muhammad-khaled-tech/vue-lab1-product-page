@@ -1,13 +1,15 @@
 <script setup>
 import { computed, onMounted, onUnmounted } from 'vue'
+import { useCartStore } from '../stores/cartStore' // Import our global cart store
 
 const props = defineProps({
   product: { type: Object, required: true }
 })
 
-const emit = defineEmits(['buy'])
+// Instantiate the cart store to trigger addToCart directly
+const cartStore = useCartStore()
 
-onMounted(() => console.log("ProductDetails mounted"))
+onMounted(() => console.log("ProductDetails mounted with Cart integration"))
 onUnmounted(() => console.log("ProductDetails unmounted"))
 
 const discountedPrice = computed(() => {
@@ -45,7 +47,7 @@ const discountedPrice = computed(() => {
       
       <div class="card-actions">
         <button 
-          @click="emit('buy', product.id)" 
+          @click="cartStore.addToCart(product)" 
           :disabled="product.stock <= 0"
           class="btn btn-primary w-full rounded-xl text-lg font-bold transition-all hover:scale-102 active:scale-98"
         >
@@ -55,3 +57,4 @@ const discountedPrice = computed(() => {
     </div>
   </div>
 </template>
+
